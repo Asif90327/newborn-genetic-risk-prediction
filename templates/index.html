@@ -1,0 +1,261 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>GenePredict - Genetic Disorder Prediction</title>
+    <link rel="stylesheet" href="/static/style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+</head>
+
+<body>
+    <!-- Background Animation -->
+    <div class="dna-bg"></div>
+
+    <!-- Header -->
+    <header>
+        <div class="logo">
+            <span class="logo-icon">🧬</span>
+            <span class="logo-text">GenePredict</span>
+        </div>
+        <nav>
+            <a href="#" class="active" onclick="showSection('home')">Home</a>
+            <a href="#" onclick="showSection('predict')">Predict</a>
+            <a href="#" onclick="showSection('about')">About</a>
+        </nav>
+    </header>
+
+    <!-- Main Content -->
+    <main>
+        <!-- Home Section -->
+        <section id="home" class="section active">
+            <div class="hero">
+                <h1>Genetic Disorder <span class="gradient-text">Prediction</span></h1>
+                <p class="subtitle">AI-powered prediction of genetic disorders in newborns from parent data</p>
+
+                <div class="features-grid"
+                    style="display: flex; justify-content: center; gap: 1.5rem; margin-bottom: 3.5rem; flex-wrap: wrap;">
+                    <div class="feature-badge"
+                        style="background: var(--glass-bg); padding: 1rem 1.5rem; border-radius: 50px; border: 1px solid var(--glass-border); display: flex; align-items: center; gap: 0.75rem; backdrop-filter: blur(10px); box-shadow: var(--shadow); transition: transform 0.3s ease; cursor: default;"
+                        onmouseover="this.style.transform='translateY(-3px)'"
+                        onmouseout="this.style.transform='translateY(0)'">
+                        <span style="font-size: 1.5rem;">🧬</span>
+                        <span style="font-weight: 500; color: var(--text-primary); letter-spacing: 0.5px;">30 Biological
+                            Features</span>
+                    </div>
+                    <div class="feature-badge"
+                        style="background: var(--glass-bg); padding: 1rem 1.5rem; border-radius: 50px; border: 1px solid var(--glass-border); display: flex; align-items: center; gap: 0.75rem; backdrop-filter: blur(10px); box-shadow: var(--shadow); transition: transform 0.3s ease; cursor: default;"
+                        onmouseover="this.style.transform='translateY(-3px)'"
+                        onmouseout="this.style.transform='translateY(0)'">
+                        <span style="font-size: 1.5rem;">⚡</span>
+                        <span style="font-weight: 500; color: var(--text-primary); letter-spacing: 0.5px;">93.5%
+                            ROC-AUC</span>
+                    </div>
+                    <div class="feature-badge"
+                        style="background: var(--glass-bg); padding: 1rem 1.5rem; border-radius: 50px; border: 1px solid var(--glass-border); display: flex; align-items: center; gap: 0.75rem; backdrop-filter: blur(10px); box-shadow: var(--shadow); transition: transform 0.3s ease; cursor: default;"
+                        onmouseover="this.style.transform='translateY(-3px)'"
+                        onmouseout="this.style.transform='translateY(0)'">
+                        <span style="font-size: 1.5rem;">🔬</span>
+                        <span style="font-weight: 500; color: var(--text-primary); letter-spacing: 0.5px;">Advanced
+                            Stacking Ensemble</span>
+                    </div>
+                </div>
+
+                <button class="btn-primary" onclick="showSection('predict')">
+                    Start Prediction
+                    <span class="btn-arrow">→</span>
+                </button>
+            </div>
+        </section>
+
+        <!-- Prediction Section -->
+        <section id="predict" class="section">
+            <div class="predict-container">
+                <h2>Parent Genetic Analysis</h2>
+                <p class="section-subtitle">Enter parent variant data or use random samples from our database</p>
+
+                <!-- Mode Toggle -->
+                <div class="mode-toggle">
+                    <button class="mode-btn active" onclick="setMode('manual')">Manual Input</button>
+                    <button class="mode-btn" onclick="setMode('random')">Random Sample</button>
+                </div>
+
+                <!-- Random Sample Button -->
+                <div id="random-controls" class="hidden">
+                    <button class="btn-secondary" onclick="loadRandomParents()">
+                        🎲 Load Random Parents from Dataset
+                    </button>
+                </div>
+
+                <!-- Parent Forms -->
+                <div class="parents-grid">
+                    <!-- Parent 1 -->
+                    <div class="parent-card">
+                        <div class="parent-header">
+                            <span class="parent-icon">👤</span>
+                            <h3>Parent 1</h3>
+                        </div>
+                        <div class="form-group">
+                            <label>Chromosome (1-22)</label>
+                            <input type="number" id="p1-chrom" min="1" max="22" value="1" placeholder="1-22">
+                        </div>
+                        <div class="form-group">
+                            <label>Position</label>
+                            <input type="number" id="p1-pos" value="100000" placeholder="Position">
+                        </div>
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label>Reference Base</label>
+                                <select id="p1-ref">
+                                    <option value="A">A</option>
+                                    <option value="C">C</option>
+                                    <option value="G">G</option>
+                                    <option value="T">T</option>
+                                </select>
+                            </div>
+                            <div class="form-group">
+                                <label>Alternate Base</label>
+                                <select id="p1-alt">
+                                    <option value="A">A</option>
+                                    <option value="C">C</option>
+                                    <option value="G" selected>G</option>
+                                    <option value="T">T</option>
+                                </select>
+                            </div>
+                        </div>
+                        <div class="prediction-result" id="p1-result"></div>
+                    </div>
+
+                    <!-- Parent 2 -->
+                    <div class="parent-card">
+                        <div class="parent-header">
+                            <span class="parent-icon">👤</span>
+                            <h3>Parent 2</h3>
+                        </div>
+                        <div class="form-group">
+                            <label>Chromosome (1-22)</label>
+                            <input type="number" id="p2-chrom" min="1" max="22" value="2" placeholder="1-22">
+                        </div>
+                        <div class="form-group">
+                            <label>Position</label>
+                            <input type="number" id="p2-pos" value="200000" placeholder="Position">
+                        </div>
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label>Reference Base</label>
+                                <select id="p2-ref">
+                                    <option value="A">A</option>
+                                    <option value="C" selected>C</option>
+                                    <option value="G">G</option>
+                                    <option value="T">T</option>
+                                </select>
+                            </div>
+                            <div class="form-group">
+                                <label>Alternate Base</label>
+                                <select id="p2-alt">
+                                    <option value="A">A</option>
+                                    <option value="C">C</option>
+                                    <option value="G">G</option>
+                                    <option value="T" selected>T</option>
+                                </select>
+                            </div>
+                        </div>
+                        <div class="prediction-result" id="p2-result"></div>
+                    </div>
+                </div>
+
+                <!-- Inheritance Type -->
+                <div class="inheritance-section">
+                    <h3>Inheritance Pattern</h3>
+                    <div class="inheritance-options">
+                        <label class="inheritance-option">
+                            <input type="radio" name="inheritance" value="recessive" checked>
+                            <span class="option-content">
+                                <span class="option-title">Autosomal Recessive</span>
+                            </span>
+                        </label>
+                        <label class="inheritance-option">
+                            <input type="radio" name="inheritance" value="dominant">
+                            <span class="option-content">
+                                <span class="option-title">Autosomal Dominant</span>
+                            </span>
+                        </label>
+                    </div>
+                </div>
+
+                <!-- Predict Button -->
+                <button class="btn-primary btn-large" onclick="predictNewborn()">
+                    🧬 Predict Newborn Risk
+                </button>
+
+                <!-- Results Section -->
+                <div id="results" class="results-section hidden">
+                    <h3>Results</h3>
+
+                    <div class="results-grid">
+                        <!-- Parent Results -->
+                        <div class="result-card parent-result" id="result-p1">
+                            <h4>Parent 1</h4>
+                            <div class="result-content"></div>
+                        </div>
+                        <div class="result-card parent-result" id="result-p2">
+                            <h4>Parent 2</h4>
+                            <div class="result-content"></div>
+                        </div>
+                    </div>
+
+                    <!-- Newborn Risk -->
+                    <div class="newborn-result" id="newborn-result">
+                        <div class="newborn-header">
+                            <span class="baby-icon">👶</span>
+                            <h3>Newborn Risk Assessment</h3>
+                        </div>
+                        <div class="risk-content"></div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- About Section -->
+        <section id="about" class="section">
+            <div class="about-container">
+                <h2>About GenePredict</h2>
+                <div class="about-content">
+                    <div class="about-card">
+                        <h3>🤖 Machine Learning Model (v6 Architecture)</h3>
+                        <p>We use a highly optimized stacking ensemble architecture — <strong>XGBoost + LightGBM +
+                                CatBoost</strong> — combined with a <strong>Meta-XGBoost</strong> learner. The model is
+                            trained on a refined, high-confidence dataset of ClinVar variants using strictly curated
+                            pathogenic/benign labels, 30 advanced biological features (including CADD, PhyloP,
+                            PhastCons, and functional region mappings), and SMOTE oversampling.</p>
+                    </div>
+                    <div class="about-card">
+                        <h3>🧬 How It Works</h3>
+                        <ol>
+                            <li>Enter parent genetic variant information.</li>
+                            <li>Our stacking ensemble evaluates 30 biological properties to classify each variant as
+                                pathogenic or benign, using a threshold optimized for maximum balanced accuracy.</li>
+                            <li>Mendelian inheritance rules are applied to calculate exact newborn risk probabilities.
+                            </li>
+                        </ol>
+                    </div>
+                    <div class="about-card">
+                        <h3>⚠️ Disclaimer</h3>
+                        <p>This tool is for educational purposes only. Always consult a genetic counselor for medical
+                            decisions.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- Footer -->
+    <footer>
+        <p>GenePredict © 2026 | Built with XGBoost, LightGBM, and CatBoost Stacking Ensemble (v6)</p>
+    </footer>
+
+    <script src="/static/app.js"></script>
+</body>
+
+</html>
