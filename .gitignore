@@ -1,0 +1,11 @@
+__pycache__/
+catboost_info/
+saved_models/
+genetic_datasets/
+
+*.pkl
+*.joblib
+*.h5
+*.pt
+*.zip
+*.vcf
